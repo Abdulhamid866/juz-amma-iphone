@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="جزء عم">
+<meta name="theme-color" content="#0e5a50">
+<meta name="description" content="رفيقك لحفظ وتدبر جزء عم خلال ٣٠ يومًا، مع حفظ تقدمك وإجاباتك على جهازك.">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>جزء عم · ٣٠ يومًا</title>
+<style>
+:root{--bg:#edf2f0;--card:#fbfdfc;--ink:#14231f;--mute:#5d6f69;--acc:#0e5a50;--on:#fff;--gold:#b07d1c;--line:#d5e0dc;--c1:#f0dca6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1513;--card:#142320;--ink:#e6f0ec;--mute:#8fa59d;--acc:#3fb59a;--on:#07201b;--gold:#e2b653;--line:#233a35;--c1:#4d3f18;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1513;--card:#142320;--ink:#e6f0ec;--mute:#8fa59d;--acc:#3fb59a;--on:#07201b;--gold:#e2b653;--line:#233a35;--c1:#4d3f18;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 system-ui,-apple-system,"Geeza Pro","Segoe UI",sans-serif}
+body.lock{overflow:hidden}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+h1{font:700 40px/1.2 "Geeza Pro",serif;margin:4px 0 2px;color:var(--acc)}
+.sub{margin:0;color:var(--mute);font-size:14px}
+.stats{margin:18px 0 10px;font-weight:500}
+.stats small{color:var(--mute);font-weight:400}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.cell{aspect-ratio:1;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:17px;padding:0}
+.cell.s1{background:var(--c1);border-color:var(--gold)}
+.cell.s2{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.cell.today{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:18px}
+.card h2{font:700 22px/1.3 "Geeza Pro",serif;margin:0 0 2px}
+.card p{margin:0;color:var(--mute);font-size:14px}
+.btn{display:inline-block;margin-top:10px;background:var(--acc);color:var(--on);border:0;border-radius:12px;padding:10px 18px;font-weight:700;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+label.st{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;font-size:14px;color:var(--mute)}
+input[type=date]{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:16px;color:var(--ink)}
+.list{margin-top:18px;border-top:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 2px;text-align:start}
+.row b{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--card);border:1.5px solid var(--line)}
+.row.s1 b{background:var(--c1);border-color:var(--gold)}
+.row.s2 b{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.row span{flex:1;min-width:0}.row em{display:block;font-style:normal;color:var(--mute);font-size:13px}
+.row u{text-decoration:none;font-size:13px;color:var(--mute)}
+.row.today em{color:var(--gold);font-weight:700}
+footer{margin-top:26px;color:var(--mute);font-size:13px}
+footer a{color:var(--acc)}
+#sheet{position:fixed;inset:0;z-index:10;background:var(--bg);overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px calc(env(safe-area-inset-bottom,0px) + 28px);overscroll-behavior:contain}
+#sheet[hidden]{display:none}
+@media (prefers-reduced-motion:no-preference){#sheet{animation:in .22s ease-out}@keyframes in{from{transform:translateX(-24px);opacity:0}}}
+.in{max-width:560px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:14px}
+.top button{background:none;border:0;color:var(--acc);font-weight:700;padding:8px 0}
+.in h2{font:700 32px/1.3 "Geeza Pro",serif;margin:8px 0 0;color:var(--acc)}
+.in h3{font-size:14px;color:var(--mute);margin:20px 0 4px;font-weight:500}
+.ay{font:400 21px/2 "Geeza Pro",serif;margin:0}
+.q{margin:0;font-size:17px}
+textarea{width:100%;min-height:120px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px;resize:vertical}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:20px}
+.seg button{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:11px 4px;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:700}
+.nav{display:flex;justify-content:space-between;margin-top:18px}
+.card .btn{margin-inline-end:8px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<section id="sheet" hidden aria-label="تفاصيل اليوم"></section>
+<script>
+const D=[
+['الناس + الفلق','الناس ٥-٦: «الذي يوسوس في صدور الناس» / الفلق ٢: «من شر ما خلق»','الاستعاذة دي حماية يومية مش بس كلام. إيه الشر اللي محتاج تحتمي منه في يومك فعلا؟'],
+['الإخلاص + المسد','الإخلاص ١-٢: «قل هو الله أحد، الله الصمد»','الصمد هو اللي بتقصده في كل حاجة. إيه آخر حاجة قصدت فيها غير ربنا؟'],
+['النصر + الكافرون','النصر ١-٣: «إذا جاء نصر الله والفتح» / الكافرون ٦: «لكم دينكم ولي دين»','لما النصر جه للنبي قال له ربنا يسبح ويستغفر. إنت بتعمل إيه لما حاجة تنجح معاك؟'],
+['الكوثر + الماعون','الكوثر ١: «إنا أعطيناك الكوثر» / الماعون ٤-٥: «فويل للمصلين»','الماعون بتربط الصلاة بإطعام المسكين. إيه أقرب «ماعون» تقدر تقدمه الأسبوع ده؟'],
+['قريش + الفيل','الفيل ١: «ألم تر كيف فعل ربك بأصحاب الفيل» / قريش ٤: «وآمنهم من خوف»','ربنا فكر قريش بنعمة الأمان والرزق. عدد ٣ نعم أمان ورزق في حياتك دلوقتي.'],
+['العصر + الهمزة','العصر ١-٣ كاملة','«إن الإنسان لفي خسر إلا...». إيه أكتر حاجة بتاكل وقتك ومش من الأربع استثناءات؟'],
+['التكاثر + القارعة','التكاثر ١: «ألهاكم التكاثر» / القارعة ٦: «فأما من ثقلت موازينه»','إيه اللي بيلهيك عن الآخرة: موبايل؟ شغل؟ فلوس؟ اكتب حاجة واحدة وقرار واحد بخصوصها.'],
+['العاديات + الزلزلة','العاديات ٦: «إن الإنسان لربه لكنود» / الزلزلة ٧-٨: «فمن يعمل مثقال ذرة...»','مفيش مثقال ذرة بتضيع. افتكر معروف صغير عملته وشكر ربنا عليه، ونية تعمل واحد بكرة.'],
+['البينة + القدر','القدر ٣: «ليلة القدر خير من ألف شهر» / البينة ٧: «أولئك هم خير البرية»','ليلة واحدة بألف شهر، يعني ربنا كريم في المقاييس. إزاي تحيي الليالي دي لما تيجي؟'],
+['العلق + التين','العلق ١: «اقرأ باسم ربك الذي خلق» / التين ٤: «لقد خلقنا الإنسان في أحسن تقويم»','أول أمر نزل في القرآن «اقرأ». إيه علاقتك بالقراءة والعلم الأسبوع ده؟'],
+['الشرح','الشرح ٥-٦: «فإن مع العسر يسرا، إن مع العسر يسرا»','الآية وعد متكرر مرتين. إيه العسر اللي محتاج تصدق الوعد ده فيه النهارده؟'],
+['الضحى','الضحى ٣: «ما ودعك ربك وما قلى»','السورة دي نزلت تواسي النبي وقت انقطاع. فاكر وقت حسيت فيه إن ربنا سابك وطلع العكس؟'],
+['الليل','الليل ٤: «إن سعيكم لشتى»','السورة بتفرق بين اللي بيعطي ويتقي واللي بيبخل ويستغني. سعيك رايح فين الفترة دي؟'],
+['الشمس','الشمس ٨-٩: «فألهمها فجورها وتقواها، قد أفلح من زكاها»','ربنا ألهمك الاتنين: الفجور والتقوى. إيه الاختيار الصغير اللي بيواجهك كل يوم؟'],
+['البلد','البلد ٤: «لقد خلقنا الإنسان في كبد»','الحياة كبد بطبيعتها. إيه المشقة اللي بتشيلها دلوقتي، وإزاي تخليها لله؟'],
+['الفجر','الفجر ٢٧-٢٨: «يا أيتها النفس المطمئنة ارجعي إلى ربك»','النفس المطمئنة بتتندى بالاسم. إيه اللي بيطمن قلبك فعلا، وإزاي تكتر منه؟'],
+['الغاشية','الغاشية ١٧-٢٠: «أفلا ينظرون إلى الإبل كيف خلقت...»','ربنا بيقول انظر: الإبل، السماء، الجبال، الأرض. خد ٥ دقايق تنظر لمخلوق واكتب إيه اللي حسيته.'],
+['الأعلى','الأعلى ١٤-١٥: «قد أفلح من تزكى وذكر اسم ربه فصلى»','الفلاح هنا = تزكية + ذكر + صلاة. أنهي واحدة فيهم محتاجة شغل منك؟'],
+['الطارق','الطارق ٤: «إن كل نفس لما عليها حافظ»','كل نفس عليها حافظ بيسجل. لو شفت سجل إمبارح، إيه اللي هتفرح بيه وإيه اللي هتستحي منه؟'],
+['البروج','البروج ١٤: «وهو الغفور الودود»','أصحاب الأخدود ثبتوا على الإيمان للموت. إيه الثبات الصغير المطلوب منك في ظروفك؟'],
+['الانشقاق','الانشقاق ٦: «يا أيها الإنسان إنك كادح إلى ربك كدحا فملاقيه»','إنت كادح وملاقي النتيجة. إيه التعب اللي لازم تفتكر إنه مش رايح هدر؟'],
+['المطففين','المطففين ١-٣: «ويل للمطففين الذين إذا اكتالوا على الناس يستوفون»','التطفيف إنك تاخد حقك كامل وتدّي ناقص. فين ممكن تكون بتطفف من غير ما تاخد بالك؟'],
+['الانفطار','الانفطار ٦: «يا أيها الإنسان ما غرك بربك الكريم»','إيه اللي بيغرك ويبعدك عن ربك الكريم: نجاح؟ راحة؟ نظرة ناس؟'],
+['التكوير','التكوير ١-٣: «إذا الشمس كورت والنجوم انكدرت والجبال سيرت»','السورة بتصف يوم القيامة بالتفصيل. لو يومك ده هو آخر يوم، إيه أول حاجة هتصلحها؟'],
+['عبس','عبس ١-٢: «عبس وتولى، أن جاءه الأعمى»','السورة بتعاتب على تجاهل واحد محتاج. مين الشخص اللي بتتجاهله وممكن يكون عنده الخير؟'],
+['النازعات','النازعات ٤٠-٤١: «وأما من خاف مقام ربه ونهى النفس عن الهوى فإن الجنة هي المأوى»','نهى النفس عن الهوى هو مفتاح الآية. إيه الهوى اللي محتاج تقوله «لأ» الأسبوع ده؟'],
+['النبأ','النبأ ٦-٧: «ألم نجعل الأرض مهادا والجبال أوتادا»','السورة بتحاجج منكر البعث بآيات الخلق اللي بنشوفها كل يوم. امشِ مع الآيات ٦ إلى ١٦ حاجة حاجة واكتب نعمة لكل آية.'],
+['مراجعة أول ١٠ أيام','من الناس للتين: مراجعة الحفظ مع إعادة قراءة التفسير','ارجع لإجاباتك المكتوبة في أول ١٠ أيام. إيه فكرة واحدة غيرت نظرتك فعلا؟'],
+['مراجعة الأيام ١١ إلى ١٦','من الشرح للفجر: مراجعة الحفظ مع إعادة قراءة التفسير','اختار آية واحدة من الجزء ده تحطها قدام عينك (خلفية موبايل أو ورقة على المكتب) واكتب ليه.'],
+['مراجعة كاملة','جزء عم كاملا: مراجعة نهائية + خطة الاستمرار','اكتب لنفسك خطة صغيرة للي بعد الـ ٣٠ يوم: تكمل تدبر جزء تبارك؟ ولا تعيد عم بتركيز؟']];
+const ST=['لم يبدأ','جارٍ','مكتمل'],K='juz-amma-30-v1';
+const N=n=>n.toLocaleString('ar-EG');
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const at=(s,i)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+i);return d};
+const fd=d=>d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});
+const clean=o=>{if(!o||!Array.isArray(o.st)||o.st.length!==30||!Array.isArray(o.n)||o.n.length!==30||!/^\d{4}-\d\d-\d\d$/.test(o.start)||iso(new Date(o.start+'T12:00:00'))!==o.start)return null;
+  return{start:o.start,st:o.st.map(v=>v===1||v===2?v:0),n:o.n.map(v=>typeof v==='string'?v.slice(0,5000):''),ts:+o.ts||0}};
+let S={start:iso(new Date()),st:Array(30).fill(0),n:Array(30).fill(''),ts:0},cur=-1,sync='local';
+try{const c=clean(JSON.parse(localStorage.getItem(K)));if(c)S=c}catch(e){}
+const MSG={local:'محفوظ على هذا الجهاز فقط',error:'تعذّر الحفظ على هذا الجهاز'};
+const setSync=t=>{sync=t;const el=document.getElementById('sync');if(el)el.textContent=MSG[t]};
+const note=t=>{const el=document.getElementById('bk');if(el)el.textContent=t};
+function save(){S.ts=Date.now();try{localStorage.setItem(K,JSON.stringify(S));setSync('local')}catch(e){setSync('error')}}
+const tIdx=()=>Math.round((new Date(iso(new Date())+'T12:00:00')-new Date(S.start+'T12:00:00'))/864e5);
+const app=document.getElementById('app'),sh=document.getElementById('sheet');
+function home(){
+  const done=S.st.filter(v=>v===2).length,pct=Math.round(done/30*100),t=tIdx();
+  let tc;
+  if(t<0)tc=`<h2>يبدأ الجزء بعد ${N(-t)} ${-t===1?'يوم':'أيام'}</h2><p>${fd(at(S.start,0))}</p>`;
+  else if(t>29)tc=`<h2>انتهت الأيام الثلاثون</h2><p>تقدر ترجع لأي يوم وتراجع إجاباتك.</p>`;
+  else tc=`<h2>اليوم ${N(t+1)}: ${D[t][0]}</h2><p>${fd(at(S.start,t))}</p><button class="btn" data-a="open" data-i="${t}">افتح اليوم</button>`;
+  app.innerHTML=`<h1>جزء عم</h1><p class="sub">حفظ وتدبر · ٣٠ يومًا من الناس إلى النبأ</p><p class="sub" id="sync"></p>
+  <p class="stats">مكتمل ${N(done)} من ٣٠ · ${N(pct)}٪ <small>· متبقي ${N(30-done)} · الخاتمة ${at(S.start,29).toLocaleDateString('ar-EG',{day:'numeric',month:'long'})}</small></p>
+  <div class="bar"><i style="width:${pct}%"></i></div>
+  <div class="grid">${S.st.map((v,i)=>`<button class="cell s${v}${i===t?' today':''}" data-a="open" data-i="${i}" aria-label="اليوم ${N(i+1)}: ${D[i][0]}، ${ST[v]}">${N(i+1)}</button>`).join('')}</div>
+  <div class="card">${tc}</div>
+  <label class="st">تاريخ البداية <input type="date" id="start" value="${S.start}"></label>
+  <div class="list">${D.map((d,i)=>`<button class="row s${S.st[i]}${i===t?' today':''}" data-a="open" data-i="${i}"><b>${N(i+1)}</b><span>${d[0]}<em>${fd(at(S.start,i))}${i===t?' · اليوم':''}</em></span><u>${ST[S.st[i]]}</u></button>`).join('')}</div>
+  <div class="card"><h2>نسخة احتياطية</h2><p>احفظ ملفًا بتقدمك وإجاباتك، أو استرجعه من ملف سابق.</p><button class="btn ghost" data-a="exp">حفظ نسخة</button><label class="btn ghost" for="imp">استرجاع من ملف</label><input type="file" id="imp" accept=".json,application/json" hidden><p id="bk"></p></div>
+  <div class="card"><h2>أضِفه إلى iPhone</h2><p>افتح هذه الصفحة في Safari، ثم اضغط «مشاركة» واختر «إضافة إلى الشاشة الرئيسية».</p></div>
+  <footer>ورد الحفظ أولًا، وبعده ١٥ دقيقة تدبر من تفسير ابن كثير (٢٠ دقيقة في أيام المراجعة).<br>المصادر: <a href="https://tafsir.app" target="_blank" rel="noopener">تفسير ابن كثير على tafsir.app</a> · <a href="https://shamela.ws" target="_blank" rel="noopener">مختصر الصابوني على shamela.ws</a>. المختصر اختصار لتفسير ابن كثير وليس نصه الكامل.</footer>`;
+  setSync(sync);
+}
+function sheet(){
+  const i=cur,d=D[i],rev=i>=27;
+  sh.innerHTML=`<div class="in"><div class="top"><button data-a="close">رجوع</button><span>اليوم ${N(i+1)} من ٣٠</span></div>
+  <h2>${d[0]}</h2><p class="sub">${fd(at(S.start,i))} · ${N(rev?20:15)} دقيقة تدبر</p>
+  <h3>الآيات المحورية</h3><p class="ay">${d[1]}</p>
+  <h3>سؤال التدبر</h3><p class="q">${d[2]}</p>
+  <a class="btn ghost" href="${rev?'https://shamela.ws':'https://tafsir.app'}" target="_blank" rel="noopener">${rev?'مختصر ابن كثير':'تفسير ابن كثير'}</a>
+  <h3>إجابتك</h3><textarea id="note" placeholder="اكتب إجابتك هنا"></textarea>
+  <div class="seg">${ST.map((s,v)=>`<button data-a="st" data-v="${v}" aria-pressed="${S.st[i]===v}">${s}</button>`).join('')}</div>
+  <div class="nav"><button class="btn ghost" data-a="go" data-v="-1" ${i===0?'disabled style="opacity:.4"':''}>اليوم السابق</button><button class="btn ghost" data-a="go" data-v="1" ${i===29?'disabled style="opacity:.4"':''}>اليوم التالي</button></div></div>`;
+  document.getElementById('note').value=S.n[i]||'';
+  sh.scrollTop=0;
+}
+function open(i){cur=i;sheet();sh.hidden=false;document.body.classList.add('lock')}
+function close(){sh.hidden=true;cur=-1;document.body.classList.remove('lock');home()}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const a=b.dataset.a;
+  if(a==='open')open(+b.dataset.i);
+  else if(a==='close')close();
+  else if(a==='exp')exp();
+  else if(a==='st'){S.st[cur]=+b.dataset.v;save();sheet()}
+  else if(a==='go'){const n=cur+ +b.dataset.v;if(n>=0&&n<30){cur=n;sheet()}}
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='note'){S.n[cur]=e.target.value;save()}
+});
+document.addEventListener('change',e=>{
+  if(e.target.id==='start'&&e.target.value){S.start=e.target.value;save();home()}
+  else if(e.target.id==='imp'&&e.target.files[0]){const f=e.target.files[0];e.target.value='';imp(f)}
+});
+function exp(){
+  const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='juz-amma-backup.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  note('تم تجهيز النسخة الاحتياطية.');
+}
+async function imp(f){
+  try{const c=clean(JSON.parse(await f.text()));if(!c){note('الملف غير صالح.');return}
+    S=c;save();home();note(sync==='error'?'تم الاسترجاع، لكن تعذّر حفظه على هذا الجهاز.':'تم الاسترجاع.')}
+  catch(e){note('الملف غير صالح.')}}
+home();
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
+</html>
